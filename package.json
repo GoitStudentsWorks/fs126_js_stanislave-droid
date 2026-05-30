@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=/Sweet-Workshop/",
+    "build": "vite build --base=/fs126_js_stanislave-droid/",
     "preview": "vite preview"
   },
   "devDependencies": {
