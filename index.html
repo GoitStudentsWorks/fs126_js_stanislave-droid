@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/fs126_js_stanislave-droid/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet-Workshop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Work+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
+      integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script type="module" crossorigin src="/fs126_js_stanislave-droid/index.js"></script>
+    <link rel="modulepreload" crossorigin href="/fs126_js_stanislave-droid/assets/vendor-Cg5bmoNx.js">
+    <link rel="stylesheet" crossorigin href="/fs126_js_stanislave-droid/assets/vendor-C15eHn7x.css">
+    <link rel="stylesheet" crossorigin href="/fs126_js_stanislave-droid/assets/index-g3el7BLH.css">
+  </head>
+  <body>
+    <header class="header">
+  <div class="container">
+    <nav class="header-menu">
+      <a href="index.html" class="header-menu__logo">
+        <svg
+          width="150"
+          height="64"
+          class="header-menu__logo-image"
+        >
+          <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-logo"></use>
+        </svg>
+      </a>
+      <div class="header-menu__dropdown">
+        <ul class="header-menu__list">
+          <li><a href="#sweets" class="header-menu__link">Солодощі</a></li>
+          <li><a href="#about-us" class="header-menu__link">Про нас</a></li>
+          <li><a href="#feedback" class="header-menu__link">Відгуки</a></li>
+          <li><a href="#faq" class="header-menu__link">Часті питання</a></li>
+          <li>
+            <a href="#sweets" class="header-menu__button-link">До покупок</a>
+          </li>
+        </ul>
+      </div>
+      <button id="header-menu-button" class="header-menu__button">
+        <svg width="24" height="24" class="header-menu__button-icon--open">
+          <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-menu"></use>
+        </svg>
+        <svg width="24" height="24" class="header-menu__button-icon--close">
+          <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-close"></use>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+    <main>
+      <!-- Loads the specified .html file -->
+      <section class="hero">
+  <div class="container hero-container">
+    <h1 class="hero-title">Ласкаво просимо до Солодкої Майстерні</h1>
+    <p class="hero-text">
+      Відкрийте для себе наші неперевершені десерти, приготовані з любов'ю та
+      увагою до деталей. Кожен шматочок — це справжнє свято смаку!
+    </p>
+    <a href="#about-us" class="hero-link">Що про нас думають</a>
+  </div>
+</section>
+
+      <section class="popular">
+  <div class="container">
+    <h2 class="popular-title">Наші бестселлери</h2>
+    <div class="popular-swiper">
+      <ul class="popular-list swiper-wrapper"></ul>
+      <div class="swiper-settings">
+        <div class="popular-pagination swiper-pagination"></div>
+        <div class="popular-navigation swiper-navigation">
+          <button class="navigation-previus">
+            <svg class="swiper-navigation-icon" width="24" height="24">
+              <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-arrow_back"></use>
+            </svg>
+          </button>
+          <button class="navigation-next">
+            <svg class="swiper-navigation-icon" width="24" height="24">
+              <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-arrow_forward"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="popular-loader"></div>
+  </div>
+</section>
+
+      <section class="sweeties" id="sweets">
+  <div class="container">
+    <div class="sweeties-text-content-wrapper">
+      <div class="sweeties-text-wrapper">
+        <h2 class="sweeties-title">Солодощі</h2>
+        <p class="sweeties-desc">
+          Спробуйте наші смачні десерти, які вас здивують!
+        </p>
+      </div>
+      <select id="sweeties-category-select" class="sw-cat-select">
+        <option value="" selected>Всі десерти</option>
+      </select>
+    </div>
+    <div class="sweeties-category-wrapper">
+      <ul class="sweeties-category-list">
+        <li class="sweeties-category-item">
+          <input
+            type="radio"
+            value=""
+            name="sweeties-category-btn"
+            class="sweeties-category-radio-btn"
+            id="sweeties-radio"
+            checked
+          />
+          <label
+            class="sweeties-category-label sweeties-category-button"
+            for="sweeties-radio"
+            >Всі десерти
+          </label>
+        </li>
+      </ul>
+      <span class="sweeties-category-loader"></span>
+    </div>
+    <div class="sweeties-desserts-wrapper">
+      <ul class="sweeties-desserts-list"></ul>
+      <span class="sweeties-desserts-loader"></span>
+    </div>
+    <button type="button" class="sweeties-load-more-btn is-hidden">
+      Завантажити ще
+    </button>
+  </div>
+</section>
+
+      <section class="about" aria-labelledby="about-title" id="about-us">
+  <div class="container about__container">
+    <div class="about__intro">
+      <h2 class="about__title" id="about-title">Про нас</h2>
+      <p class="about__description">
+        У нашій 'Солодкій Майстерні' ми створюємо неповторні солодкі шедеври, що
+        приносять радість та задоволення. Наша місія — пропонувати високоякісні
+        десерти, які поєднують у собі вишуканий смак, свіжі інгредієнти та
+        естетичний вигляд.
+      </p>
+    </div>
+
+    <div class="about__gallery-wrapper">
+      <div class="about__slider-container">
+        <div class="about__gallery swiper about__swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide about__slide">
+              <picture>
+                <source
+                  media="(min-width: 1440px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image1-desktop-1x-ih0hUup3.jpg 1x, /fs126_js_stanislave-droid/assets/image1-desktop-2x-Cm21LuAh.jpg 2x"
+                />
+
+                <source
+                  media="(min-width: 768px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image1-tablet-1x-CXLL9ypE.jpg 1x, /fs126_js_stanislave-droid/assets/image1-tablet-2x-_K0_owh1.jpg 2x"
+                />
+
+                <img
+                  src="/fs126_js_stanislave-droid/assets/image1-mobile-1x-CwjcXHmE.jpg"
+                  srcset="/fs126_js_stanislave-droid/assets/image1-mobile-1x-CwjcXHmE.jpg 1x, /fs126_js_stanislave-droid/assets/image1-mobile-2x-BgdC-Erq.jpg 2x"
+                  alt="Приготування десертів у майстерні"
+                />
+              </picture>
+            </div>
+
+            <div class="swiper-slide about__slide">
+              <picture>
+                <source
+                  media="(min-width: 1440px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image2-desktop-1x-D94xUvB2.jpg 1x, /fs126_js_stanislave-droid/assets/image2-desktop-2x--5lUo_Xh.jpg 2x"
+                />
+                <source
+                  media="(min-width: 768px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image2-tablet-1x-eO3eT0K4.jpg 1x, /fs126_js_stanislave-droid/assets/image2-tablet-2x-C01OMKrm.jpg 2x"
+                />
+                <img
+                  src="/fs126_js_stanislave-droid/assets/image2-mobile-1x-CP4cCq_f.jpg"
+                  srcset="/fs126_js_stanislave-droid/assets/image2-mobile-1x-CP4cCq_f.jpg 1x, /fs126_js_stanislave-droid/assets/image2-mobile-2x-CxSeGnHh.jpg 2x"
+                  alt="Кондитери обговорюють десертне меню"
+                />
+              </picture>
+            </div>
+
+            <div class="swiper-slide about__slide">
+              <picture>
+                <source
+                  media="(min-width: 1440px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image3-desktop-1x-CS59-QcH.jpg 1x, /fs126_js_stanislave-droid/assets/image3-desktop-2x-CdfR0ldE.jpg 2x"
+                />
+                <source
+                  media="(min-width: 768px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image3-tablet-1x-D2zCFUmk.jpg 1x, /fs126_js_stanislave-droid/assets/image3-tablet-2x-xBxg_ojx.jpg 2x"
+                />
+                <img
+                  src="/fs126_js_stanislave-droid/assets/image3-mobile-1x-DgsvPDBp.jpg"
+                  srcset="/fs126_js_stanislave-droid/assets/image3-mobile-1x-DgsvPDBp.jpg 1x, /fs126_js_stanislave-droid/assets/image3-mobile-2x-DQBKnD8o.jpg 2x"
+                  alt="Готові десерти на виставці"
+                />
+              </picture>
+            </div>
+
+            <div class="swiper-slide about__slide">
+              <picture>
+                <source
+                  media="(min-width: 1440px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image4-desktop-1x-BdJreTTx.jpg 1x, /fs126_js_stanislave-droid/assets/image4-desktop-2x-DDsQovcJ.jpg 2x"
+                />
+                <source
+                  media="(min-width: 768px)"
+                  srcset="/fs126_js_stanislave-droid/assets/image4-tablet-1x-_5ETlQCO.jpg 1x, /fs126_js_stanislave-droid/assets/image4-tablet-2x-CCOYeTAJ.jpg 2x"
+                />
+                <img
+                  src="/fs126_js_stanislave-droid/assets/image4-mobile-1x-9fXL92DA.jpg"
+                  srcset="/fs126_js_stanislave-droid/assets/image4-mobile-1x-9fXL92DA.jpg 1x, /fs126_js_stanislave-droid/assets/image4-mobile-2x-D_FzrX1L.jpg 2x"
+                  alt="Десерти та атрибутика майстерні"
+                />
+              </picture>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="about__nav-button about__nav-button--prev"
+          type="button"
+          aria-label="Попередній слайд"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7.09502 12.8518L12.5968 18.3533C12.7668 18.5236 12.8527 18.7236 12.8545 18.9533C12.8565 19.1829 12.7726 19.3836 12.6028 19.5553C12.4328 19.7274 12.2322 19.8125 12.001 19.8105C11.7699 19.8085 11.5686 19.7226 11.3973 19.5528L4.44727 12.6028C4.35627 12.5108 4.29011 12.4151 4.24877 12.3158C4.20727 12.2163 4.18652 11.1108 4.18652 11.9993C4.18652 11.8878 4.20727 11.7825 4.24877 11.6835C4.29011 11.5844 4.35627 11.4889 4.44727 11.3973L11.4033 4.44127C11.5791 4.27144 11.7805 4.18652 12.0075 4.18652C12.2344 4.18652 12.4328 4.27144 12.6028 4.44127C12.7726 4.61527 12.8575 4.81602 12.8575 5.04352C12.8575 5.27119 12.7726 5.47027 12.6028 5.64077L7.09502 11.1483H19.2978C19.5419 11.1483 19.7459 11.2291 19.9098 11.3908C20.0736 11.5524 20.1555 11.7555 20.1555 12C20.1555 12.2445 20.0736 12.4476 19.9098 12.6093C19.7459 12.7709 19.5419 12.8518 19.2978 12.8518H7.09502Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <button
+          class="about__nav-button about__nav-button--next"
+          type="button"
+          aria-label="Наступний слайд"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M16.9051 12.8517H4.70234C4.45767 12.8517 4.25459 12.7709 4.09309 12.6092C3.93142 12.4476 3.85059 12.2445 3.85059 12C3.85059 11.7555 3.93142 11.5524 4.09309 11.3907C4.25459 11.2291 4.45767 11.1482 4.70234 11.1482H16.9051L11.4033 5.64674C11.2333 5.47674 11.1473 5.27649 11.1451 5.04599C11.1428 4.81532 11.2267 4.61457 11.3968 4.44374C11.5672 4.27224 11.7679 4.18749 11.9991 4.18949C12.2303 4.19149 12.4315 4.2774 12.6028 4.44724L19.5528 11.3972C19.6438 11.4892 19.71 11.5849 19.7513 11.6842C19.7928 11.7837 19.8136 11.8892 19.8136 12.0007C19.8136 12.1122 19.7928 12.2175 19.7513 12.3165C19.71 12.4157 19.6438 12.5111 19.5528 12.6027L12.5968 19.5527C12.421 19.7266 12.2196 19.8135 11.9926 19.8135C11.7658 19.8135 11.5673 19.7261 11.3973 19.5512C11.2275 19.3811 11.1426 19.1823 11.1426 18.955C11.1426 18.7278 11.2275 18.5292 11.3973 18.3592L16.9051 12.8517Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="about__pagination"></div>
+    </div>
+  </div>
+</section>
+
+      <section class="feedback" id="feedback">
+  <div class="container">
+    <h2 class="feedback-title">Відгуки клієнтів</h2>
+    <p class="feedback-subtitle">
+      Найкращі десерти, які я коли-небудь куштував!
+    </p>
+    <div class="feedback-slider-container">
+      <button
+        type="button"
+        class="swiper-button-prev feedback-prev feedback-arrow"
+      >
+        <svg class="arrow-icon" width="24" height="24">
+          <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-arrow_back"></use>
+        </svg>
+      </button>
+
+      <div class="swiper feedback-slider">
+        <ul class="swiper-wrapper feedback-list" id="feedbacks-container"></ul>
+      </div>
+
+      <button
+        type="button"
+        class="swiper-button-next feedback-next feedback-arrow"
+      >
+        <svg class="arrow-icon" width="24" height="24">
+          <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-arrow_forward"></use>
+        </svg>
+      </button>
+    </div>
+    <div class="swiper-pagination feedback-pagination"></div>
+  </div>
+</section>
+
+      <section class="frequent-questions" id="faq">
+  <div class="container">
+    <h2 class="faq-title">Часті питання</h2>
+
+    <ul class="accordion-container faq-list">
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span> 1. Які способи оплати ви приймаєте?</span>
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Ми приймаємо оплату онлайн банківськими картками Visa та Mastercard,
+            через платіжні системи Apple Pay та Google Pay, а також готівкою
+            кур'єру при отриманні замовлення.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span> 2. Чи є у вас доставка?</span>
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Так, ми здійснюємо доставку по всьому місту. Вартість та умови
+            доставки залежать від вашого району, деталі можна уточнити при
+            оформленні замовлення.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span> 3. Як швидко здійснюється доставка?</span>
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Зазвичай доставка займає від 60 до 90 хвилин з моменту підтвердження
+            замовлення. У пікові години час доставки може бути збільшений, про
+            що ми вас обов'язково повідомимо.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span> 4. Чи можна забрати замовлення самостійно?</span>
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Так, ви можете забрати своє замовлення самостійно за адресою
+            [Вказати адресу самовивозу] у робочі години магазину.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span>
+              5. Чи пропонуєте ви десерти для людей з особливими дієтичними
+              потребами (безглютенові, безлактозні, веганські)?
+            </span>
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Ми постійно розширюємо наш асортимент. Наразі у нас є обмежений
+            вибір безглютенових та безлактозних десертів. Будь ласка,
+            перегляньте наш каталог або зв'яжіться з нами для отримання
+            детальної інформації.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span>
+              6. Як я можу зробити замовлення на індивідуальний торт?</span
+            >
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Для замовлення індивідуального торта, будь ласка, зв'яжіться з нашим
+            менеджером за телефоном [Вказати номер телефону] або залиште заявку
+            на сайті. Ми обговоримо всі деталі дизайну, начинки та терміни
+            виконання.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span>
+              7. Чи можна змінити або скасувати замовлення після його
+              оформлення?
+            </span>
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Якщо вам потрібно змінити або скасувати замовлення, будь ласка,
+            негайно зв'яжіться з нами за телефоном. Можливість внесення змін
+            залежить від етапу, на якому знаходиться ваше замовлення.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span> 8. Який термін зберігання ваших десертів?</span>
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Термін зберігання десертів залежить від їхнього типу та
+            інгредієнтів. Зазвичай десерти рекомендується вживати протягом 24-72
+            годин. Точна інформація про термін зберігання вказана на упаковці
+            кожного виробу.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span>
+              9. Чи є у вас програма лояльності або знижки для постійних
+              клієнтів?</span
+            >
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Так, ми цінуємо наших постійних клієнтів! Деталі нашої програми
+            лояльності та діючих акцій ви можете знайти на окремій сторінці
+            нашого сайту або уточнити у менеджера.
+          </p>
+        </div>
+      </li>
+
+      <li class="ac faq-item">
+        <h3 class="ac-header faq-subtitle">
+          <button type="button" class="ac-trigger faq-btn">
+            <span> 10. Що робити, якщо у мене є скарга або пропозиція?</span>
+
+            <span>
+              <svg class="faq-icon" width="32" height="32">
+                <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-icon_arrow_down"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+
+        <div class="ac-panel faq-panel">
+          <p class="ac-text faq-text">
+            Ми завжди раді зворотному зв'язку! Якщо у вас виникли питання,
+            скарги або пропозиції, будь ласка, напишіть нам на електронну пошту
+            [Вказати email] або зателефонуйте. Ваша думка допомагає нам ставати
+            кращими.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-content">
+      <a href="./index.html" class="footer-logo-link">
+        <svg class="footer-logo">
+          <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-logo"></use>
+        </svg>
+      </a>
+      <nav class="footer-navigation">
+        <ul class="footer-menu">
+          <li class="footer-menu-item">
+            <a href="#sweets" class="footer-menu-link">Солодощі</a>
+          </li>
+          <li class="footer-menu-item">
+            <a href="#about-us" class="footer-menu-link">Про нас</a>
+          </li>
+          <li class="footer-menu-item">
+            <a href="#feedback" class="footer-menu-link">Відгуки</a>
+          </li>
+          <li class="footer-menu-item">
+            <a href="#faq" class="footer-menu-link">Часті питання</a>
+          </li>
+        </ul>
+      </nav>
+      <ul class="footer-social-links">
+        <li>
+          <a 
+            href="https://www.facebook.com/" 
+            target="_blank" 
+            rel="noopener noreferrer nofollow" 
+            class="footer-social-link"
+          >
+            <svg class="footer-svg" width="32" height="32">
+              <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-facebook"></use>
+            </svg>
+          </a>
+          
+        </li>
+        <li>
+          <a 
+            href="https://www.instagram.com/" 
+            target="_blank" 
+            rel="noopener noreferrer nofollow" 
+            class="footer-social-link"
+          >
+            <svg class="footer-svg" width="32" height="32">
+              <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-instagram"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a 
+            href="https://www.youtube.com/" 
+            target="_blank" 
+            rel="noopener noreferrer nofollow" 
+            class="footer-social-link"
+          >
+            <svg class="footer-svg" width="32" height="32">
+              <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-youtube"></use>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="footer-credits">
+      <hr class="footer-hr">
+      <p class="footer-legal"></p>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- Modals -->
+    <div class="order-modal-overlay is-hidden">
+  <div class="order-modal">
+    <!-- <button class="order-modal-close-btn" type="button">✕</button> -->
+
+    <button class="order-modal-close-btn" type="button">
+      <svg class="order-modal-close-icon" width="24" height="24">
+        <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-close"></use>
+      </svg>
+    </button>
+
+    <h2 class="order-modal-title">Оформлення замовлення</h2>
+
+    <form class="order-form">
+      <!-- <label class="order-form-label">
+        Ім’я*
+        <input
+          type="text"
+          name="name"
+          class="order-form-input"
+          placeholder="Вікторія"
+          required
+          minlength="2"
+        />
+      </label> -->
+
+      <label class="order-form-label">
+        Ім’я*
+        <input
+          type="text"
+          name="name"
+          class="order-form-input"
+          placeholder="Вікторія"
+          required
+          minlength="2"
+        />
+
+        <span class="order-form-error"></span>
+      </label>
+
+      <label class="order-form-label">
+        Телефон*
+        <input
+          type="tel"
+          name="phone"
+          class="order-form-input"
+          placeholder="38 0__ _______"
+          required
+        />
+
+        <span class="order-form-error"></span>
+      </label>
+
+      <label class="order-form-label">
+        Коментар*
+        <textarea
+          name="comment"
+          class="order-form-textarea"
+          placeholder="Ваш коментар"
+        ></textarea>
+
+        <span class="order-form-error"></span>
+      </label>
+
+      <button type="submit" class="order-form-submit-btn">
+        Надіслати заявку
+      </button>
+    </form>
+  </div>
+</div>
+
+    <div class="desserts-modal-overlay is-hidden" data-dessert-modal>
+  <div class="desserts-modal">
+    <button
+      type="button"
+      class="modal-close-btn"
+      data-modal-close
+      aria-label="Close modal"
+    >
+      <svg class="modal-close-icon" width="14" height="14">
+        <use href="/fs126_js_stanislave-droid/assets/icons-DlAvQgEL.svg#icon-close"></use>
+      </svg>
+    </button>
+    <div class="desserts-modal-wrapper">
+      <div class="modal-thumb">
+        <img class="modal-img" data-modal-img src="" alt="" />
+      </div>
+      <div class="modal-info">
+        <h2 class="modal-title" data-modal-title></h2>
+        <p class="modal-price" data-modal-price></p>
+        <div id="dessert-raty-stars" class="rating-container"></div>
+        <p class="modal-description" data-modal-description></p>
+        <p class="modal-title-ingredientts">
+          Склад: <span class="modal-ingredients" data-modal-ingredients></span>
+        </p>
+        <button type="button" class="order-btn" data-order-btn data-id>
+          Перейти до замовлення
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </body>
+</html>
